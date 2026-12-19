@@ -36,6 +36,11 @@ export const posts: Post[] = [
         vimeoId: "1168354726",
         thumbnail: "https://i.vimeocdn.com/video/2126690421-b007146e4382b46e4452926360bbbb55bcd28f521f355b7644be1fea1e3cc954-d_640",
       },
+      {
+        label: "Video entrevista",
+        vimeoId: "1170169108",
+        thumbnail: "https://i.vimeocdn.com/video/2129192272-db7fed4f220b02c709ab77480a8c1813d86ae84e872214e0f8303341239f1dc2-d_640",
+      },
     ]),
   new DocumentPost("chronicle", "Trabajo escrito", "Crónica: Pendleton Ward",
     "Una línea de tiempo del creador de Hora de aventura, desde San Antonio hasta The Midnight Gospel.", "Crónica",

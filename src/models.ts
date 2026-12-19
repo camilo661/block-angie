@@ -3,6 +3,9 @@ export class EmbedPlayer {
   static spreaker(id: string): string {
     return `https://api.spreaker.com/v2/episodes/${id}/play.mp3`;
   }
+  static vimeo(id: string): string {
+    return `https://player.vimeo.com/video/${id}?app_id=122963`;
+  }
   static mount(host: HTMLElement, src: string, height: string, title: string): void {
     const frame = document.createElement("iframe");
     Object.assign(frame, { src, title, loading: "lazy" });
@@ -83,10 +86,17 @@ export class VideoPost extends Post {
       <div class="video-item">
         <div class="player cover video-cover" data-i="${i}" style="--poster:url('${v.thumbnail}')">
           <div class="cover-info"><strong>${v.label}</strong><span>Video · Angie Rosero</span></div>
-          <a class="play" href="https://vimeo.com/${v.vimeoId}" target="_blank" rel="noopener noreferrer" aria-label="Reproducir video en Vimeo: ${v.label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>
+          <button class="play" type="button" aria-label="Reproducir video: ${v.label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
         </div>
         <a class="vimeo-link" href="https://vimeo.com/${v.vimeoId}" target="_blank" rel="noopener noreferrer">Abrir y reproducir en Vimeo</a>
       </div>`).join("")}</div>`;
+  }
+  protected override bind(el: HTMLElement): void {
+    el.querySelectorAll<HTMLElement>(".video-cover").forEach(host => {
+      const video = this.videos[Number(host.dataset.i)];
+      host.querySelector("button")!.addEventListener("click", () =>
+        EmbedPlayer.mount(host, EmbedPlayer.vimeo(video.vimeoId), "100%", video.label));
+    });
   }
 }
 
