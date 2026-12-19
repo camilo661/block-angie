@@ -1,0 +1,65 @@
+:root{--rose:#d94f93;--rose-d:#a82d6b;--blush:#fde7f1;--petal:#f7b5d3;--ink:#4a2038;--white:#fff;--r:22px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.22rem;line-height:1.65;color:var(--ink);background:linear-gradient(180deg,var(--white),var(--blush) 60%,var(--white));overflow-x:hidden}
+.script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--rose-d);line-height:1.1}
+.center{text-align:center}
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.7rem 6vw;background:#ffffffd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--petal)}
+.nav a{color:var(--rose-d);text-decoration:none;margin-left:1.6rem;font-weight:600}
+.nav .brand{font-family:"Great Vibes",cursive;font-size:2rem;margin:0;font-weight:400}
+.hero{min-height:100vh;display:grid;place-content:center;justify-items:center;text-align:center;padding:7rem 6vw 4rem;position:relative}
+.hello{font-style:italic;font-size:1.4rem;animation:fade 1.2s both}
+.hero h1{font-size:clamp(3.2rem,10vw,7rem);margin:.3rem 0;background:linear-gradient(90deg,var(--rose-d),var(--rose),var(--rose-d));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite,fade 1.6s .3s both}
+.role{font-size:1.35rem;margin-bottom:2rem;animation:fade 1.6s .8s both}
+.btn{font:600 1.05rem "Cormorant Garamond",serif;cursor:pointer;border:2px solid var(--rose);background:var(--white);color:var(--rose-d);padding:.65rem 1.6rem;border-radius:999px;text-decoration:none;transition:.25s}
+.btn:hover,.btn.solid{background:var(--rose);color:var(--white);box-shadow:0 8px 22px #d94f9340}
+.btn.solid:hover{background:var(--rose-d)}
+.about{max-width:980px;margin:0 auto;padding:5rem 6vw;display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:3rem;align-items:center}
+.about h2{font-size:3.6rem}
+.portrait{border-radius:var(--r) var(--r) 150px var(--r);overflow:hidden;border:6px solid var(--white);box-shadow:0 24px 60px #d94f9340;transform:rotate(-2deg)}
+.portrait img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.facts li{background:var(--white);border:1px solid var(--petal);padding:.25rem 1rem;border-radius:999px;font-size:1.05rem}
+.posts{max-width:900px;margin:0 auto;padding:3rem 6vw 5rem;display:grid;gap:2.2rem}
+.posts>h2{font-size:4rem}
+.post{background:var(--white);border:1px solid var(--petal);border-radius:var(--r);padding:2rem;box-shadow:0 14px 40px #d94f9318}
+.post header{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.tag{background:var(--blush);color:var(--rose-d);padding:.1rem .9rem;border-radius:999px;font-weight:600;font-size:1rem}
+.post time{color:#a07890;font-style:italic}
+.post h3{font-family:"Great Vibes",cursive;font-weight:400;font-size:2.7rem;color:var(--rose-d);margin:.7rem 0 .2rem;line-height:1.15}
+.lead{font-style:italic;margin-bottom:1.2rem}
+.cover{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(135deg,var(--rose),var(--petal));color:var(--white);min-height:200px;display:grid;align-items:end;padding:1.2rem}
+.cover-info{display:grid;position:relative;z-index:1;max-width:70%}
+.cover-info strong{font-size:1.3rem}
+.play{position:absolute;right:1.4rem;bottom:1.4rem;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;border:0;cursor:pointer;background:var(--white);color:var(--rose-d);text-decoration:none;box-shadow:0 0 0 0 #fff9;animation:pulse 2s infinite;z-index:2}
+.play svg{width:30px;fill:var(--rose-d);margin-left:4px}
+.play:hover{transform:scale(1.08)}
+.wave{position:absolute;inset:0;display:flex;align-items:center;gap:6px;padding:0 1.2rem;opacity:.45}
+.wave i{flex:1;height:var(--h);background:var(--white);border-radius:6px;animation:bar 1.4s var(--d) ease-in-out infinite alternate}
+.player.playing{padding:0;background:var(--blush);min-height:0}
+.embed-frame{width:100%;border:0;display:block}
+.audio-native{width:100%;height:74px;display:block;border-radius:18px}
+.video-grid{display:grid;gap:1.2rem}
+.video-item{display:grid;gap:.5rem}
+.video-cover{aspect-ratio:16/9;background:linear-gradient(135deg,var(--rose-d),var(--petal))}
+.video-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0001,#0007),var(--poster) center/cover no-repeat}
+.video-cover.playing{background:#000;aspect-ratio:16/9}
+.video-cover.playing::before{display:none}
+.vimeo-link{justify-self:start;color:var(--rose-d);font-size:.95rem;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.excerpt{margin-top:1.2rem}.excerpt p+p,.article p+p{margin-top:.8rem}
+.doc-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.2rem}
+.doc-viewer.playing{margin-top:1.2rem;border-radius:14px;overflow:hidden;border:1px solid var(--petal)}
+.timeline{list-style:none;padding:0 0 0 1.2rem;border-left:3px solid var(--petal)}
+.timeline li{display:grid;grid-template-columns:7.5rem 1fr;gap:.8rem;padding:.35rem 0}
+.timeline b{color:var(--rose-d)}
+footer{text-align:center;padding:2.5rem 1rem;background:var(--rose);color:var(--white);font-style:italic}
+.petals span{position:fixed;top:-5vh;left:var(--x);width:var(--s);height:var(--s);background:var(--petal);border-radius:100% 0 100% 0;opacity:.55;z-index:0;pointer-events:none;animation:fall var(--t) var(--dl) linear infinite}
+.reveal{opacity:0;transition:opacity .9s ease}.reveal.in{opacity:1}
+@keyframes fall{to{transform:translate(8vw,110vh) rotate(540deg)}}
+@keyframes fade{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
+@keyframes shine{to{background-position:200%}}
+@keyframes bar{to{height:12%}}
+@keyframes pulse{70%{box-shadow:0 0 0 18px #fff0}100%{box-shadow:0 0 0 0 #fff0}}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+@media(max-width:700px){.about{grid-template-columns:1fr}.nav a{margin-left:1rem}.timeline li{grid-template-columns:1fr;gap:0}.post{padding:1.3rem}.post h3{font-size:2.2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1}}
